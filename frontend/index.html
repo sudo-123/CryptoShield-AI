@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberEDT CryptoShield AI — Cryptographic Security &amp; PQC Readiness</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="shield-badge">CS</div>
+        <div>
+          <div class="brand-title">CYBEREDT / CRYPTOSHIELD AI</div>
+          <div class="brand-sub">Evidence-Based Cryptographic Visibility &amp; Post-Quantum Readiness Prototype</div>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-live"><span class="dot"></span>LOCAL SCAN &bull; READ ONLY</span>
+        <span class="pill pill-muted" id="version-pill">v1.0.0</span>
+      </div>
+    </header>
+
+    <section class="safety-banner">
+      <strong>Defensive Assessment Boundary:</strong> Read-only static analysis only. Does not execute scanned code,
+      crack RSA-2048, certify compliance, or modify production cryptography. Secrets are redacted prior to storage.
+    </section>
+
+    <section class="scan-panel card">
+      <div class="panel-header">
+        <h2>1. Project Intake &amp; Context-Aware Scan</h2>
+        <div class="export-actions" id="export-actions" style="display:none;">
+          <button class="btn btn-secondary" id="btn-export-cbom">Download CBOM JSON</button>
+          <button class="btn btn-secondary" id="btn-export-html">View HTML Report</button>
+          <button class="btn btn-primary" id="btn-export-pdf">Download PDF Report</button>
+        </div>
+      </div>
+
+      <form id="scan-form" class="scan-form">
+        <div class="form-row">
+          <div class="field grow">
+            <label for="sample-select">Quick Sample Repository</label>
+            <select id="sample-select">
+              <option value="">-- Select built-in synthetic demo or enter path below --</option>
+            </select>
+          </div>
+          <div class="field grow-2">
+            <label for="project-path">Authorised Local Directory Path</label>
+            <input type="text" id="project-path"
+              placeholder="e.g. D:\CryptoShield AI\samples\synthetic-projects\demo_a_conventional" required />
+          </div>
+          <div class="field">
+            <label for="project-name">Project Name (Optional)</label>
+            <input type="text" id="project-name" placeholder="Auto from folder" />
+          </div>
+        </div>
+
+        <div class="form-row context-row">
+          <div class="field">
+            <label>
+              <input type="checkbox" id="ctx-enable" checked />
+              Supply Context (D / L / E)
+            </label>
+            <span class="hint">Uncheck to test "Unknown / Insufficient evidence" mode</span>
+          </div>
+          <div class="field">
+            <label for="ctx-d">Data Sensitivity D (0–100)</label>
+            <input type="number" id="ctx-d" min="0" max="100" value="80" />
+          </div>
+          <div class="field">
+            <label for="ctx-l">Confidentiality Lifetime L (0–100)</label>
+            <input type="number" id="ctx-l" min="0" max="100" value="85" />
+          </div>
+          <div class="field">
+            <label for="ctx-e">Exposure / Dependency E (0–100)</label>
+            <input type="number" id="ctx-e" min="0" max="100" value="70" />
+          </div>
+          <div class="field">
+            <label>
+              <input type="checkbox" id="use-ollama" />
+              Use Local Ollama (Optional)
+            </label>
+            <span class="hint">Falls back safely to deterministic grounded AI</span>
+          </div>
+          <div class="field action-col">
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-run-scan">Run Read-Only Scan</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="history-bar" class="history-bar">
+        <span class="history-label">Recent Scans:</span>
+        <div id="recent-scans" class="recent-chips">Loading...</div>
+      </div>
+    </section>
+
+    <main id="results-root" style="display:none;">
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <nav class="tabs" id="main-tabs">
+        <button class="tab active" data-tab="overview">Overview &amp; Priority Queue</button>
+        <button class="tab" data-tab="findings">Findings &amp; AI Explanations</button>
+        <button class="tab" data-tab="inventory">Cryptographic Inventory</button>
+        <button class="tab" data-tab="cbom">CBOM (CycloneDX 1.6)</button>
+        <button class="tab" data-tab="migration">Migration &amp; Remediation Check</button>
+        <button class="tab" data-tab="evaluation">Research Evaluation</button>
+      </nav>
+
+      <section class="tab-pane active" id="tab-overview"></section>
+      <section class="tab-pane" id="tab-findings"></section>
+      <section class="tab-pane" id="tab-inventory"></section>
+      <section class="tab-pane" id="tab-cbom"></section>
+      <section class="tab-pane" id="tab-migration"></section>
+      <section class="tab-pane" id="tab-evaluation"></section>
+    </main>
+
+    <div id="empty-state" class="card empty-state">
+      <h3>Ready to Inspect a Repository</h3>
+      <p>Select one of the built-in synthetic demo applications (<code>demo_a_conventional</code>,
+        <code>demo_b_weak</code>, <code>demo_c_pqc_ready</code>) or enter an authorised local directory path above to
+        generate real cryptographic inventory, CBOM, risk scores, and grounded AI explanations.</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/dashboard.js"></script>
+</body>
+
+</html>

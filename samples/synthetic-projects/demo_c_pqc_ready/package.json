@@ -1,0 +1,8 @@
+{
+  "name": "demo-c-pqc-ready",
+  "version": "1.0.0",
+  "dependencies": {
+    "mlkem": "^2.0.0",
+    "@noble/post-quantum": "^0.2.1"
+  }
+}

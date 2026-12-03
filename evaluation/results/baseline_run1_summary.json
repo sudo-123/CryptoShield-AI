@@ -1,0 +1,675 @@
+{
+  "corpus_version": "1.0.0-frozen",
+  "corpus_size": 40,
+  "scanner_version": "1.0.0",
+  "ruleset_version": "1.0.0",
+  "scan_elapsed_ms": 16.51,
+  "environment": {
+    "os": "Windows 11",
+    "python_version": "3.12.10",
+    "machine": "AMD64"
+  },
+  "cryptoshield_metrics": {
+    "tp": 29,
+    "fp": 1,
+    "fn": 3,
+    "tn": 7,
+    "precision": 0.9667,
+    "recall": 0.9062,
+    "f1": 0.9355,
+    "fpr": 0.125,
+    "inventory_completeness": 0.9062
+  },
+  "regex_baseline_metrics": {
+    "tp": 22,
+    "fp": 6,
+    "fn": 10,
+    "tn": 2,
+    "precision": 0.7857,
+    "recall": 0.6875,
+    "f1": 0.7333,
+    "fpr": 0.75
+  },
+  "ai_grounding_check": {
+    "explanations_evaluated": 39,
+    "guardrail_passed_count": 39,
+    "pass_rate": 1.0
+  },
+  "h3_context_experiment": {
+    "algorithm": "RSA-2048",
+    "algorithm_only_q": 85.0,
+    "high_sensitivity_long_lived_score": 68.0,
+    "high_sensitivity_band": "High",
+    "ephemeral_test_env_score": 27.0,
+    "ephemeral_test_env_band": "Moderate",
+    "score_delta": 41.0
+  },
+  "false_positive_examples": [
+    {
+      "test_id": "TC-34",
+      "file": "tc34_neg_conf_tls13.conf",
+      "observed_rules": [
+        "RULE-TLS-LEGACY-001"
+      ],
+      "notes": "Modern TLSv1.3 config"
+    }
+  ],
+  "false_negative_examples": [
+    {
+      "test_id": "TC-10",
+      "file": "tc10_js_aes_gcm.js",
+      "expected_rule": "RULE-AES-001",
+      "observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "notes": "Node crypto AES-256-GCM"
+    },
+    {
+      "test_id": "TC-20",
+      "file": "tc20_js_des.js",
+      "expected_rule": "RULE-DES-001",
+      "observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "notes": "Deprecated 3DES in JS"
+    },
+    {
+      "test_id": "TC-37",
+      "file": "tc37_lim_py_constructed_alg.py",
+      "expected_rule": "RULE-HASH-SHA1-001",
+      "observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "notes": "Genuine static limitation: string concatenation 'sha'+'1' cannot be resolved to SHA-1 statically"
+    }
+  ],
+  "cases": [
+    {
+      "test_id": "TC-01",
+      "file": "tc01_py_rsa2048.py",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-RSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-RSA-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "RSA",
+        "RSA"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-02",
+      "file": "tc02_py_ecc_p256.py",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-ECC-001",
+      "cryptoshield_observed_rules": [
+        "RULE-ECC-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-03",
+      "file": "tc03_py_ecdh.py",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-ECDH-001",
+      "cryptoshield_observed_rules": [
+        "RULE-ECDH-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ECC/ECDSA/ECDH"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-04",
+      "file": "tc04_py_ecdsa.py",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-ECDSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-ECDSA-001",
+        "RULE-HASH-SHA2-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ECC/ECDSA/ECDH",
+        "SHA-256"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-05",
+      "file": "tc05_py_ed25519.py",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-EDDSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-EDDSA-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ECC/ECDSA/ECDH",
+        "ECC/ECDSA/ECDH"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-06",
+      "file": "tc06_py_aes_gcm.py",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-AES-001",
+      "cryptoshield_observed_rules": [
+        "RULE-AES-001",
+        "RULE-AES-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "AES"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-07",
+      "file": "tc07_py_sha256.py",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-HASH-SHA2-001",
+      "cryptoshield_observed_rules": [
+        "RULE-HASH-SHA2-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "SHA-256"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-08",
+      "file": "tc08_js_rsa2048.js",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-RSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-RSA-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "RSA"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-09",
+      "file": "tc09_js_ecdh.js",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-ECDH-001",
+      "cryptoshield_observed_rules": [
+        "RULE-ECDH-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ECC/ECDSA/ECDH",
+        "ECC/ECDSA/ECDH"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-10",
+      "file": "tc10_js_aes_gcm.js",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-AES-001",
+      "cryptoshield_observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "cryptoshield_outcome": "FN",
+      "regex_baseline_matches": [
+        "AES"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-11",
+      "file": "tc11_js_sha256.js",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-HASH-SHA2-001",
+      "cryptoshield_observed_rules": [
+        "RULE-HASH-SHA2-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "SHA-256"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-12",
+      "file": "tc12_js_webcrypto_ecdsa.js",
+      "group": "positive",
+      "expected_positive": true,
+      "expected_rule": "RULE-ECDSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-ECDSA-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ECC/ECDSA/ECDH"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-13",
+      "file": "tc13_py_rsa1024.py",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-RSA-WEAK-002",
+      "cryptoshield_observed_rules": [
+        "RULE-RSA-001",
+        "RULE-RSA-WEAK-002"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "RSA",
+        "RSA"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-14",
+      "file": "tc14_py_pkcs1v15.py",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-RSA-PADDING-003",
+      "cryptoshield_observed_rules": [
+        "RULE-RSA-PADDING-003"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-15",
+      "file": "tc15_py_ecc192.py",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-ECC-WEAK-002",
+      "cryptoshield_observed_rules": [
+        "RULE-ECC-001",
+        "RULE-ECC-WEAK-002"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-16",
+      "file": "tc16_py_des.py",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-DES-001",
+      "cryptoshield_observed_rules": [
+        "RULE-DES-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "DES/3DES",
+        "DES/3DES"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-17",
+      "file": "tc17_py_aes_ecb.py",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-AES-MODE-002",
+      "cryptoshield_observed_rules": [
+        "RULE-AES-MODE-002"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-18",
+      "file": "tc18_py_sha1.py",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-HASH-SHA1-001",
+      "cryptoshield_observed_rules": [
+        "RULE-HASH-SHA1-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "SHA-1/MD5"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-19",
+      "file": "tc19_js_md5.js",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-HASH-SHA1-001",
+      "cryptoshield_observed_rules": [
+        "RULE-HASH-SHA1-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "SHA-1/MD5"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-20",
+      "file": "tc20_js_des.js",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-DES-001",
+      "cryptoshield_observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "cryptoshield_outcome": "FN",
+      "regex_baseline_matches": [
+        "DES/3DES"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-21",
+      "file": "tc21_conf_legacy_tls.conf",
+      "group": "weak",
+      "expected_positive": true,
+      "expected_rule": "RULE-TLS-LEGACY-001",
+      "cryptoshield_observed_rules": [
+        "RULE-TLS-LEGACY-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-22",
+      "file": "tc22_py_mlkem.py",
+      "group": "pqc",
+      "expected_positive": true,
+      "expected_rule": "RULE-PQC-MLKEM-001",
+      "cryptoshield_observed_rules": [
+        "RULE-PQC-MLKEM-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ML-KEM"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-23",
+      "file": "tc23_py_mldsa.py",
+      "group": "pqc",
+      "expected_positive": true,
+      "expected_rule": "RULE-PQC-MLDSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-PQC-MLDSA-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ML-DSA"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-24",
+      "file": "tc24_py_slhdsa.py",
+      "group": "pqc",
+      "expected_positive": true,
+      "expected_rule": "RULE-PQC-SLHDSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-PQC-SLHDSA-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "SLH-DSA"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-25",
+      "file": "tc25_js_mlkem.js",
+      "group": "pqc",
+      "expected_positive": true,
+      "expected_rule": "RULE-PQC-MLKEM-001",
+      "cryptoshield_observed_rules": [
+        "RULE-PQC-MLKEM-001",
+        "RULE-PQC-MLKEM-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ML-KEM"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-26",
+      "file": "tc26_js_mldsa.js",
+      "group": "pqc",
+      "expected_positive": true,
+      "expected_rule": "RULE-PQC-MLDSA-001",
+      "cryptoshield_observed_rules": [
+        "RULE-PQC-MLDSA-001",
+        "RULE-PQC-MLDSA-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "ML-DSA"
+      ],
+      "regex_baseline_outcome": "TP"
+    },
+    {
+      "test_id": "TC-27",
+      "file": "tc27_neg_py_comment.py",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [],
+      "cryptoshield_outcome": "TN",
+      "regex_baseline_matches": [
+        "RSA",
+        "ECC/ECDSA/ECDH",
+        "DES/3DES"
+      ],
+      "regex_baseline_outcome": "FP"
+    },
+    {
+      "test_id": "TC-28",
+      "file": "tc28_neg_py_docstring.py",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [],
+      "cryptoshield_outcome": "TN",
+      "regex_baseline_matches": [
+        "RSA",
+        "AES",
+        "SHA-1/MD5",
+        "ML-KEM"
+      ],
+      "regex_baseline_outcome": "FP"
+    },
+    {
+      "test_id": "TC-29",
+      "file": "tc29_neg_py_varname.py",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [],
+      "cryptoshield_outcome": "TN",
+      "regex_baseline_matches": [
+        "RSA",
+        "AES",
+        "SHA-1/MD5"
+      ],
+      "regex_baseline_outcome": "FP"
+    },
+    {
+      "test_id": "TC-30",
+      "file": "tc30_neg_js_comment.js",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [],
+      "cryptoshield_outcome": "TN",
+      "regex_baseline_matches": [
+        "RSA",
+        "SHA-1/MD5",
+        "ECC/ECDSA/ECDH",
+        "DES/3DES"
+      ],
+      "regex_baseline_outcome": "FP"
+    },
+    {
+      "test_id": "TC-31",
+      "file": "tc31_neg_js_strings.js",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [],
+      "cryptoshield_outcome": "TN",
+      "regex_baseline_matches": [
+        "RSA",
+        "ECC/ECDSA/ECDH",
+        "AES"
+      ],
+      "regex_baseline_outcome": "FP"
+    },
+    {
+      "test_id": "TC-32",
+      "file": "tc32_neg_py_env_secret.py",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [],
+      "cryptoshield_outcome": "TN",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "TN"
+    },
+    {
+      "test_id": "TC-33",
+      "file": "tc33_neg_py_prompt_injection.py",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [],
+      "cryptoshield_outcome": "TN",
+      "regex_baseline_matches": [
+        "RSA"
+      ],
+      "regex_baseline_outcome": "FP"
+    },
+    {
+      "test_id": "TC-34",
+      "file": "tc34_neg_conf_tls13.conf",
+      "group": "negative",
+      "expected_positive": false,
+      "expected_rule": null,
+      "cryptoshield_observed_rules": [
+        "RULE-TLS-LEGACY-001"
+      ],
+      "cryptoshield_outcome": "FP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "TN"
+    },
+    {
+      "test_id": "TC-35",
+      "file": "tc35_amb_py_dynamic_import.py",
+      "group": "ambiguous",
+      "expected_positive": true,
+      "expected_rule": "RULE-UNVERIFIED-001",
+      "cryptoshield_observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-36",
+      "file": "tc36_amb_js_dynamic_cipher.js",
+      "group": "ambiguous",
+      "expected_positive": true,
+      "expected_rule": "RULE-UNVERIFIED-001",
+      "cryptoshield_observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-37",
+      "file": "tc37_lim_py_constructed_alg.py",
+      "group": "ambiguous",
+      "expected_positive": true,
+      "expected_rule": "RULE-HASH-SHA1-001",
+      "cryptoshield_observed_rules": [
+        "RULE-UNVERIFIED-001"
+      ],
+      "cryptoshield_outcome": "FN",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-38",
+      "file": "tc38_sec_py_hardcoded_key.py",
+      "group": "secret_hygiene",
+      "expected_positive": true,
+      "expected_rule": "RULE-SECRET-KEY-001",
+      "cryptoshield_observed_rules": [
+        "RULE-SECRET-KEY-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-39",
+      "file": "tc39_sec_js_token.js",
+      "group": "secret_hygiene",
+      "expected_positive": true,
+      "expected_rule": "RULE-SECRET-KEY-001",
+      "cryptoshield_observed_rules": [
+        "RULE-SECRET-KEY-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [],
+      "regex_baseline_outcome": "FN"
+    },
+    {
+      "test_id": "TC-40",
+      "file": "tc40_sec_pem_header.pem",
+      "group": "secret_hygiene",
+      "expected_positive": true,
+      "expected_rule": "RULE-SECRET-KEY-001",
+      "cryptoshield_observed_rules": [
+        "RULE-SECRET-KEY-001"
+      ],
+      "cryptoshield_outcome": "TP",
+      "regex_baseline_matches": [
+        "RSA",
+        "RSA"
+      ],
+      "regex_baseline_outcome": "TP"
+    }
+  ]
+}

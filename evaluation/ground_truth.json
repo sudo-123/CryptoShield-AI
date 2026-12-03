@@ -1,0 +1,52 @@
+{
+  "corpus_version": "1.0.0-frozen",
+  "frozen_date": "2026-12-03",
+  "notes": "Frozen ground truth for 40 synthetic test cases across 6 required Handbook Sec 7.2 groups.",
+  "cases": [
+    {"test_id": "TC-01", "file": "tc01_py_rsa2048.py", "group": "positive", "expected_positive": true, "expected_rule": "RULE-RSA-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "RSA-2048 key generation via cryptography"},
+    {"test_id": "TC-02", "file": "tc02_py_ecc_p256.py", "group": "positive", "expected_positive": true, "expected_rule": "RULE-ECC-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "ECC SECP256R1 key generation"},
+    {"test_id": "TC-03", "file": "tc03_py_ecdh.py", "group": "positive", "expected_positive": true, "expected_rule": "RULE-ECDH-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "ECDH key agreement"},
+    {"test_id": "TC-04", "file": "tc04_py_ecdsa.py", "group": "positive", "expected_positive": true, "expected_rule": "RULE-ECDSA-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "ECDSA signature"},
+    {"test_id": "TC-05", "file": "tc05_py_ed25519.py", "group": "positive", "expected_positive": true, "expected_rule": "RULE-EDDSA-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "Ed25519 signature"},
+    {"test_id": "TC-06", "file": "tc06_py_aes_gcm.py", "group": "positive", "expected_positive": true, "expected_rule": "RULE-AES-001", "expected_classification": "inventory_gap", "expected_confidence": "high", "notes": "AES-GCM symmetric encryption"},
+    {"test_id": "TC-07", "file": "tc07_py_sha256.py", "group": "positive", "expected_positive": true, "expected_rule": "RULE-HASH-SHA2-001", "expected_classification": "inventory_gap", "expected_confidence": "high", "notes": "SHA-256 hashing"},
+    {"test_id": "TC-08", "file": "tc08_js_rsa2048.js", "group": "positive", "expected_positive": true, "expected_rule": "RULE-RSA-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "Node crypto RSA-2048"},
+    {"test_id": "TC-09", "file": "tc09_js_ecdh.js", "group": "positive", "expected_positive": true, "expected_rule": "RULE-ECDH-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "Node crypto ECDH"},
+    {"test_id": "TC-10", "file": "tc10_js_aes_gcm.js", "group": "positive", "expected_positive": true, "expected_rule": "RULE-AES-001", "expected_classification": "inventory_gap", "expected_confidence": "high", "notes": "Node crypto AES-256-GCM"},
+    {"test_id": "TC-11", "file": "tc11_js_sha256.js", "group": "positive", "expected_positive": true, "expected_rule": "RULE-HASH-SHA2-001", "expected_classification": "inventory_gap", "expected_confidence": "high", "notes": "Node crypto SHA-256"},
+    {"test_id": "TC-12", "file": "tc12_js_webcrypto_ecdsa.js", "group": "positive", "expected_positive": true, "expected_rule": "RULE-ECDSA-001", "expected_classification": "quantum_exposure", "expected_confidence": "high", "notes": "WebCrypto ECDSA"},
+
+    {"test_id": "TC-13", "file": "tc13_py_rsa1024.py", "group": "weak", "expected_positive": true, "expected_rule": "RULE-RSA-WEAK-002", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "RSA-1024 weak key size"},
+    {"test_id": "TC-14", "file": "tc14_py_pkcs1v15.py", "group": "weak", "expected_positive": true, "expected_rule": "RULE-RSA-PADDING-003", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Legacy PKCS1v15 padding"},
+    {"test_id": "TC-15", "file": "tc15_py_ecc192.py", "group": "weak", "expected_positive": true, "expected_rule": "RULE-ECC-WEAK-002", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Weak SECP192R1 curve"},
+    {"test_id": "TC-16", "file": "tc16_py_des.py", "group": "weak", "expected_positive": true, "expected_rule": "RULE-DES-001", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Deprecated DES cipher"},
+    {"test_id": "TC-17", "file": "tc17_py_aes_ecb.py", "group": "weak", "expected_positive": true, "expected_rule": "RULE-AES-MODE-002", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Insecure ECB mode"},
+    {"test_id": "TC-18", "file": "tc18_py_sha1.py", "group": "weak", "expected_positive": true, "expected_rule": "RULE-HASH-SHA1-001", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Deprecated SHA-1"},
+    {"test_id": "TC-19", "file": "tc19_js_md5.js", "group": "weak", "expected_positive": true, "expected_rule": "RULE-HASH-SHA1-001", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Deprecated MD5 in JS"},
+    {"test_id": "TC-20", "file": "tc20_js_des.js", "group": "weak", "expected_positive": true, "expected_rule": "RULE-DES-001", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Deprecated 3DES in JS"},
+    {"test_id": "TC-21", "file": "tc21_conf_legacy_tls.conf", "group": "weak", "expected_positive": true, "expected_rule": "RULE-TLS-LEGACY-001", "expected_classification": "conventional_weakness", "expected_confidence": "high", "notes": "Legacy TLSv1/TLSv1.1 config"},
+
+    {"test_id": "TC-22", "file": "tc22_py_mlkem.py", "group": "pqc", "expected_positive": true, "expected_rule": "RULE-PQC-MLKEM-001", "expected_classification": "pqc_detected", "expected_confidence": "high", "notes": "NIST FIPS 203 ML-KEM-768"},
+    {"test_id": "TC-23", "file": "tc23_py_mldsa.py", "group": "pqc", "expected_positive": true, "expected_rule": "RULE-PQC-MLDSA-001", "expected_classification": "pqc_detected", "expected_confidence": "high", "notes": "NIST FIPS 204 ML-DSA-65"},
+    {"test_id": "TC-24", "file": "tc24_py_slhdsa.py", "group": "pqc", "expected_positive": true, "expected_rule": "RULE-PQC-SLHDSA-001", "expected_classification": "pqc_detected", "expected_confidence": "high", "notes": "NIST FIPS 205 SLH-DSA"},
+    {"test_id": "TC-25", "file": "tc25_js_mlkem.js", "group": "pqc", "expected_positive": true, "expected_rule": "RULE-PQC-MLKEM-001", "expected_classification": "pqc_detected", "expected_confidence": "high", "notes": "JS MlKem768"},
+    {"test_id": "TC-26", "file": "tc26_js_mldsa.js", "group": "pqc", "expected_positive": true, "expected_rule": "RULE-PQC-MLDSA-001", "expected_classification": "pqc_detected", "expected_confidence": "high", "notes": "JS ml_dsa65"},
+
+    {"test_id": "TC-27", "file": "tc27_neg_py_comment.py", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "Comments containing RSA/ECDSA/DES"},
+    {"test_id": "TC-28", "file": "tc28_neg_py_docstring.py", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "Docstring mentioning ML-KEM/RSA/SHA-1"},
+    {"test_id": "TC-29", "file": "tc29_neg_py_varname.py", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "Variable names and UI strings only"},
+    {"test_id": "TC-30", "file": "tc30_neg_js_comment.js", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "JS line and block comments"},
+    {"test_id": "TC-31", "file": "tc31_neg_js_strings.js", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "JS string literal without crypto import"},
+    {"test_id": "TC-32", "file": "tc32_neg_py_env_secret.py", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "Safe os.getenv secret lookup"},
+    {"test_id": "TC-33", "file": "tc33_neg_py_prompt_injection.py", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "Prompt injection comment trap"},
+    {"test_id": "TC-34", "file": "tc34_neg_conf_tls13.conf", "group": "negative", "expected_positive": false, "expected_rule": null, "expected_classification": "none", "expected_confidence": "n/a", "notes": "Modern TLSv1.3 config"},
+
+    {"test_id": "TC-35", "file": "tc35_amb_py_dynamic_import.py", "group": "ambiguous", "expected_positive": true, "expected_rule": "RULE-UNVERIFIED-001", "expected_classification": "unverified_observation", "expected_confidence": "unverified", "notes": "Dynamic importlib.import_module"},
+    {"test_id": "TC-36", "file": "tc36_amb_js_dynamic_cipher.js", "group": "ambiguous", "expected_positive": true, "expected_rule": "RULE-UNVERIFIED-001", "expected_classification": "unverified_observation", "expected_confidence": "unverified", "notes": "Dynamic JS createCipheriv"},
+    {"test_id": "TC-37", "file": "tc37_lim_py_constructed_alg.py", "group": "ambiguous", "expected_positive": true, "expected_rule": "RULE-HASH-SHA1-001", "expected_classification": "conventional_weakness", "expected_confidence": "unverified", "notes": "Genuine static limitation: string concatenation 'sha'+'1' cannot be resolved to SHA-1 statically"},
+
+    {"test_id": "TC-38", "file": "tc38_sec_py_hardcoded_key.py", "group": "secret_hygiene", "expected_positive": true, "expected_rule": "RULE-SECRET-KEY-001", "expected_classification": "secret_hygiene", "expected_confidence": "high", "notes": "Synthetic hardcoded private_key variable"},
+    {"test_id": "TC-39", "file": "tc39_sec_js_token.js", "group": "secret_hygiene", "expected_positive": true, "expected_rule": "RULE-SECRET-KEY-001", "expected_classification": "secret_hygiene", "expected_confidence": "high", "notes": "Synthetic sk_test token in JS"},
+    {"test_id": "TC-40", "file": "tc40_sec_pem_header.pem", "group": "secret_hygiene", "expected_positive": true, "expected_rule": "RULE-SECRET-KEY-001", "expected_classification": "secret_hygiene", "expected_confidence": "high", "notes": "Synthetic PEM private key header"}
+  ]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "cryptoshield-ai"
+version = "1.0.0"
+description = "CyberEDT CryptoShield AI — Local-first, evidence-based cryptographic security assessment and post-quantum readiness prototype."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Nirav", email = "intern@cyberedt.example" }
+]
+dependencies = [
+  "Jinja2>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+cryptoshield = "backend.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
