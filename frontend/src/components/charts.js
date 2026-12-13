@@ -13,12 +13,12 @@ export function renderCategoryBarChart(summary) {
   const bars = items
     .map((item, idx) => {
       const y = 16 + idx * 36;
-      const width = Math.round((item.value / maxVal) * 230);
+      const width = item.value > 0 ? Math.max(8, Math.round((item.value / maxVal) * 230)) : 0;
       return `
-        <text x="0" y="${y + 15}" fill="#cbd5e1" font-size="12" font-family="Segoe UI, sans-serif">${item.label}</text>
+        <text x="0" y="${y + 15}" fill="#cbd5e1" font-size="12" font-family="system-ui, -apple-system, sans-serif">${item.label}</text>
         <rect x="150" y="${y}" width="230" height="20" rx="5" fill="#081226" stroke="#233863" />
         <rect x="150" y="${y}" width="${width}" height="20" rx="5" fill="${item.color}" />
-        <text x="390" y="${y + 15}" fill="#f8fafc" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif">${item.value}</text>
+        <text x="392" y="${y + 15}" fill="#f8fafc" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${item.value}</text>
       `;
     })
     .join("");
