@@ -317,7 +317,7 @@ function stepperHtml(steps, activeIndex) {
   `;
 }
 
-export function renderLoginPage({ authConfig, nextPath, queryError, onAuthSuccess, onNavigate }) {
+export function renderLoginPage({ authConfig, nextPath, showRedirectNotice = false, queryError, onAuthSuccess, onNavigate }) {
   const root = document.getElementById("app-view");
   root.innerHTML = `
     <div class="auth-page-wrap">
@@ -369,10 +369,8 @@ export function renderLoginPage({ authConfig, nextPath, queryError, onAuthSucces
 
   if (queryError) {
     setBanner("login-status", queryError, "error");
-  } else if (nextPath && nextPath !== "/dashboard") {
+  } else if (showRedirectNotice && nextPath) {
     setBanner("login-status", `Please sign in to continue to ${nextPath}.`, "info");
-  } else if (nextPath === "/dashboard") {
-    setBanner("login-status", "Please sign in to access your Security Dashboard.", "info");
   }
 
   bindPasswordToggles(root);

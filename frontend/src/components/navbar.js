@@ -7,22 +7,21 @@ export function renderNavbar({ currentPath, user, onNavigate, onLogout }) {
 
   const isActive = (p) => (currentPath === p ? "nav-link active" : "nav-link");
 
-  // Keep top navbar minimal (max 5 links)
+  // Before login: minimal header (logo + Login / Sign Up toggle only)
+  // After login: full navigation bar (Home, Dashboard, About, Contact + Profile/Logout)
   const navLinksHtml = user
     ? `
-      <a href="/" data-route="/" class="${isActive("/")}">Home</a>
+      <a href="/home" data-route="/home" class="${isActive("/home")}">Home</a>
+      <a href="/dashboard" data-route="/dashboard" class="${isActive("/dashboard")}">Dashboard</a>
       <a href="/about" data-route="/about" class="${isActive("/about")}">About</a>
       <a href="/contact" data-route="/contact" class="${isActive("/contact")}">Contact</a>
-      <a href="/dashboard" data-route="/dashboard" class="${isActive("/dashboard")}">Dashboard</a>
-      <a href="/profile" data-route="/profile" class="${isActive("/profile")}">Profile</a>
     `
     : `
-      <a href="/" data-route="/" class="${isActive("/")}">Home</a>
-      <a href="/about" data-route="/about" class="${isActive("/about")}">About</a>
-      <a href="/contact" data-route="/contact" class="${isActive("/contact")}">Contact</a>
       <a href="/login" data-route="/login" class="${isActive("/login")}">Login</a>
       <a href="/signup" data-route="/signup" class="${isActive("/signup")} nav-cta">Sign Up</a>
     `;
+
+  const brandTarget = user ? "/dashboard" : "/login";
 
   const userControlHtml = user
     ? `
@@ -42,7 +41,7 @@ export function renderNavbar({ currentPath, user, onNavigate, onLogout }) {
 
   host.innerHTML = `
     <div class="navbar-inner">
-      <a href="/" data-route="/" class="brand">
+      <a href="${brandTarget}" data-route="${brandTarget}" class="brand">
         <div class="shield-badge">CS</div>
         <div>
           <div class="brand-title">CYBEREDT / CRYPTOSHIELD AI</div>
@@ -112,12 +111,22 @@ export function renderBreadcrumbs(trail, onNavigate) {
   });
 }
 
-export function renderFooter({ currentPath, health, onNavigate }) {
+export function renderFooter({ currentPath, health, user, onNavigate }) {
   const host = document.getElementById("app-footer");
   if (!host) return;
 
   const ver = health?.scanner_version ? `v${health.scanner_version} &bull; Ruleset v${health.ruleset_version}` : "v1.0.0";
   const active = (p) => (currentPath === p ? "footer-link active" : "footer-link");
+
+  const linksHtml = user
+    ? `
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="/feedback" data-route="/feedback" class="${active("/feedback")}">Feedback</a>
+        <a href="/privacy" data-route="/privacy" class="${active("/privacy")}">Privacy</a>
+        <a href="/terms" data-route="/terms" class="${active("/terms")}">Terms</a>
+      </nav>
+    `
+    : "";
 
   host.innerHTML = `
     <div class="footer-inner">
@@ -125,11 +134,7 @@ export function renderFooter({ currentPath, health, onNavigate }) {
         <strong>CyberEDT CryptoShield AI</strong> &bull;
         <span class="hint">Local-first read-only cryptographic assessment prototype (${esc(ver).replace(/&amp;bull;/g, "&bull;")})</span>
       </div>
-      <nav class="footer-links" aria-label="Footer Navigation">
-        <a href="/feedback" data-route="/feedback" class="${active("/feedback")}">Feedback</a>
-        <a href="/privacy" data-route="/privacy" class="${active("/privacy")}">Privacy</a>
-        <a href="/terms" data-route="/terms" class="${active("/terms")}">Terms</a>
-      </nav>
+      ${linksHtml}
     </div>
   `;
 

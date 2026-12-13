@@ -234,7 +234,7 @@ export function renderNotFoundPage({ path, user, onNavigate }) {
       <h1 style="margin:0 0 8px;color:#f8fafc;">Page Not Found</h1>
       <p>The route <code>${esc(path)}</code> does not exist in CryptoShield AI.</p>
       <div class="quick-demo-buttons">
-        <a href="/" data-route="/" class="btn btn-primary">Return Home</a>
+        <a href="/home" data-route="/home" class="btn btn-primary">Return Home</a>
         ${user ? '<a href="/dashboard" data-route="/dashboard" class="btn btn-secondary">Go to Dashboard</a>' : '<a href="/login" data-route="/login" class="btn btn-secondary">Sign In</a>'}
       </div>
     </section>

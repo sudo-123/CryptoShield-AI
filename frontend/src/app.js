@@ -29,34 +29,24 @@ const state = {
   health: null,
 };
 
+const AUTH_PUBLIC_ROUTES = new Set(["/login", "/signup", "/forgot-password"]);
+
 const BREADCRUMB_MAP = {
-  "/": [{ label: "Home", path: "/" }],
-  "/about": [{ label: "Home", path: "/" }, { label: "About", path: "/about" }],
-  "/contact": [{ label: "Home", path: "/" }, { label: "Contact", path: "/contact" }],
-  "/privacy": [{ label: "Home", path: "/" }, { label: "Privacy", path: "/privacy" }],
-  "/terms": [{ label: "Home", path: "/" }, { label: "Terms", path: "/terms" }],
-  "/login": [
-    { label: "Home", path: "/" },
-    { label: "Authentication" },
-    { label: "Login", path: "/login" },
-  ],
-  "/signup": [
-    { label: "Home", path: "/" },
-    { label: "Authentication" },
-    { label: "Sign Up", path: "/signup" },
-  ],
-  "/forgot-password": [
-    { label: "Home", path: "/" },
-    { label: "Authentication" },
-    { label: "Forgot Password", path: "/forgot-password" },
-  ],
-  "/dashboard": [{ label: "Home", path: "/" }, { label: "Dashboard", path: "/dashboard" }],
+  "/home": [{ label: "Home", path: "/home" }],
+  "/about": [{ label: "Home", path: "/home" }, { label: "About", path: "/about" }],
+  "/contact": [{ label: "Home", path: "/home" }, { label: "Contact", path: "/contact" }],
+  "/privacy": [{ label: "Home", path: "/home" }, { label: "Privacy", path: "/privacy" }],
+  "/terms": [{ label: "Home", path: "/home" }, { label: "Terms", path: "/terms" }],
+  "/login": [],
+  "/signup": [],
+  "/forgot-password": [],
+  "/dashboard": [{ label: "Home", path: "/home" }, { label: "Dashboard", path: "/dashboard" }],
   "/profile": [
-    { label: "Home", path: "/" },
+    { label: "Home", path: "/home" },
     { label: "Dashboard", path: "/dashboard" },
     { label: "Profile", path: "/profile" },
   ],
-  "/feedback": [{ label: "Home", path: "/" }, { label: "Feedback", path: "/feedback" }],
+  "/feedback": [{ label: "Home", path: "/home" }, { label: "Feedback", path: "/feedback" }],
 };
 
 function normalizePath(rawPath) {
@@ -102,15 +92,21 @@ async function renderRoute() {
   const path = normalizePath(window.location.pathname);
   const params = new URLSearchParams(window.location.search);
 
-  // Protected routes guard
-  if ((path === "/dashboard" || path === "/profile") && !state.user) {
+  // 1. Default root route (/): redirect based on authentication state
+  if (path === "/") {
+    navigate(state.user ? "/dashboard" : "/login", { replace: true });
+    return;
+  }
+
+  // 2. Auth-first entry: protect /home, /dashboard, /about, /contact, and all internal pages
+  if (!state.user && !AUTH_PUBLIC_ROUTES.has(path)) {
     const nextTarget = encodeURIComponent(path);
     navigate(`/login?next=${nextTarget}`, { replace: true });
     return;
   }
 
-  // Redirect already signed-in users away from login/signup
-  if ((path === "/login" || path === "/signup") && state.user) {
+  // 3. Redirect already authenticated users away from /login or /signup into /dashboard
+  if (state.user && (path === "/login" || path === "/signup")) {
     navigate("/dashboard", { replace: true });
     return;
   }
@@ -123,17 +119,18 @@ async function renderRoute() {
   });
 
   renderBreadcrumbs(
-    BREADCRUMB_MAP[path] || [{ label: "Home", path: "/" }, { label: "Not Found" }],
+    BREADCRUMB_MAP[path] || [{ label: "Home", path: "/home" }, { label: "Not Found" }],
     (p) => navigate(p)
   );
 
   renderFooter({
     currentPath: path,
     health: state.health,
+    user: state.user,
     onNavigate: (p) => navigate(p),
   });
 
-  if (path === "/") {
+  if (path === "/home") {
     renderHomePage({ user: state.user, onNavigate: (p) => navigate(p) });
     return;
   }
@@ -154,11 +151,13 @@ async function renderRoute() {
     return;
   }
   if (path === "/login") {
-    const nextPath = params.get("next") || "/dashboard";
+    const explicitNext = params.get("next");
+    const nextPath = explicitNext || "/dashboard";
     const queryError = params.get("auth_error") || "";
     renderLoginPage({
       authConfig: state.authConfig,
       nextPath,
+      showRedirectNotice: Boolean(explicitNext),
       queryError,
       onAuthSuccess: (user, dest) => {
         state.user = user;

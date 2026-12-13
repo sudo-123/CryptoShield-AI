@@ -112,7 +112,7 @@ export async function renderFeedbackPage({ user, activeScanId, onNavigate }) {
       const dashBtn = document.getElementById("btn-fb-dash");
       if (dashBtn) dashBtn.addEventListener("click", () => onNavigate("/dashboard"));
       const homeBtn = document.getElementById("btn-fb-home");
-      if (homeBtn) homeBtn.addEventListener("click", () => onNavigate("/"));
+      if (homeBtn) homeBtn.addEventListener("click", () => onNavigate("/home"));
     } else {
       root.querySelectorAll("#fbp-stars .star-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
