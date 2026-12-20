@@ -3,7 +3,7 @@
 **Official Research Project Title:**  
 *Design and Development of an AI-Assisted Cryptographic Security Assessment and Post-Quantum Cryptography Readiness Platform*
 
-**Author / Intern:** Nirav | **Organisation:** CyberEDT | **Version:** 1.0.0
+**Author / Intern:** Nirav Pathar | **Organisation:** CyberEDT | **Version:** 1.0.0
 
 ---
 
